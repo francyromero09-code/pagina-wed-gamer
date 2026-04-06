@@ -1,0 +1,117 @@
+<script>
+
+const categorias = {
+
+"red dead":[
+"Red Dead Redemption 2",
+"Red Dead Redemption",
+"Gun",
+"Call of Juarez Gunslinger",
+"Desperados 3"
+],
+
+"gta":[
+"GTA V",
+"GTA IV",
+"Saints Row",
+"Mafia 2",
+"Watch Dogs 2"
+],
+
+"zombie":[
+"Resident Evil 4",
+"Resident Evil Village",
+"Project Zomboid",
+"DayZ",
+"Dying Light"
+],
+
+"terror":[
+"Outlast",
+"Phasmophobia",
+"Amnesia The Dark Descent",
+"Visage",
+"The Mortuary Assistant"
+],
+
+"mundo abierto":[
+"GTA V",
+"Red Dead Redemption 2",
+"Skyrim",
+"Cyberpunk 2077",
+"The Witcher 3"
+]
+
+};
+
+const juegosGenerales = [
+
+"GTA V",
+"Red Dead Redemption 2",
+"Skyrim",
+"The Witcher 3",
+"Minecraft",
+"Terraria",
+"Fortnite",
+"Apex Legends",
+"Call of Duty Warzone",
+"Elden Ring",
+"Cyberpunk 2077",
+"Subnautica",
+"Valheim",
+"Ark Survival Evolved",
+"Rust",
+"DayZ",
+"Project Zomboid",
+"Hollow Knight",
+"Dead Cells",
+"Celeste"
+
+];
+
+function recomendar(texto){
+
+texto = texto.toLowerCase();
+
+for(let categoria in categorias){
+
+if(texto.includes(categoria)){
+
+let lista = categorias[categoria];
+
+return "🎮 Te recomiendo: " +
+lista[Math.floor(Math.random()*lista.length)] + ", " +
+lista[Math.floor(Math.random()*lista.length)] + " y " +
+lista[Math.floor(Math.random()*lista.length)];
+
+}
+
+}
+
+return "🎮 Tal vez te gusten: " +
+juegosGenerales[Math.floor(Math.random()*juegosGenerales.length)] + ", " +
+juegosGenerales[Math.floor(Math.random()*juegosGenerales.length)] + " y " +
+juegosGenerales[Math.floor(Math.random()*juegosGenerales.length)];
+
+}
+
+function preguntar(){
+
+let texto = document.getElementById("entrada").value;
+
+if(texto.trim()=="") return;
+
+let respuesta = recomendar(texto);
+
+let chat = document.getElementById("chat");
+
+chat.innerHTML += `<div class="user"><b>Tú:</b> ${texto}</div>`;
+chat.innerHTML += `<div class="ai"><b>IA:</b> ${respuesta}</div>`;
+
+chat.scrollTop = chat.scrollHeight;
+
+document.getElementById("entrada").value="";
+
+}
+
+</script>
